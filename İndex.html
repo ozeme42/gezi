@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Konya Doğa & Piknik Rehberi</title>
+    
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc; /* Slate 50 */
+        }
+        
+        .hero-pattern {
+            background-color: #064e3b; /* Emerald 900 */
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23047857' fill-opacity='0.2'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        /* Filter button active state styles */
+        .btn-active {
+            background-color: #059669 !important; /* Emerald 600 */
+            color: white !important;
+            border-color: #059669 !important;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen flex flex-col">
+
+    <header class="hero-pattern text-white py-20 px-6 sm:px-12 text-center shadow-lg relative overflow-hidden rounded-b-[3rem]">
+        <div class="relative z-10 max-w-4xl mx-auto">
+            <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight mb-4 drop-shadow-md">
+                <i class="fa-solid fa-leaf text-emerald-400 mr-3"></i>Konya Doğa Rehberi
+            </h1>
+            <p class="text-lg md:text-xl font-light text-emerald-100 max-w-2xl mx-auto mb-8">
+                Hafta içi veya hafta sonu kaçamaklarınız için Konya ve çevresindeki en iyi doğa yürüyüşü, piknik ve keşif rotaları.
+            </p>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 w-full">
+        
+        <!-- Filter Section -->
+        <div class="bg-white rounded-3xl shadow-sm border border-slate-100 p-6 mb-10">
+            <div class="flex flex-col md:flex-row gap-6 justify-between items-center">
+                
+                <!-- Region Filter -->
+                <div class="w-full md:w-auto">
+                    <h3 class="text-sm font-semibold text-slate-400 uppercase tracking-wider mb-3">Bölge Seçimi</h3>
+                    <div class="flex flex-wrap gap-2" id="region-filters">
+                        <button data-filter="all" class="filter-btn-region btn-active px-5 py-2 rounded-full border border-slate-200 text-slate-600 font-medium hover:bg-slate-50 transition-colors text-sm">Tümü</button>
+                        <button data-filter="merkez" class="filter-btn-region px-5 py-2 rounded-full border border-slate-200 text-slate-600 font-medium hover:bg-slate-50 transition-colors text-sm">Konya Merkez</button>
+                        <button data-filter="ilce" class="filter-btn-region px-5 py-2 rounded-full border border-slate-200 text-slate-600 font-medium hover:bg-slate-50 transition-colors text-sm">İlçeler & Uzak Rotalar</button>
+                    </div>
+                </div>
+
+                <!-- Divider for mobile -->
+                <div class="hidden md:block w-px h-16 bg-slate-200"></div>
+
+                <!-- Category Filter -->
+                <div class="w-full md:w-auto text-left md:text-right">
+                    <h3 class="text-sm font-semibold text-slate-400 uppercase tracking-wider mb-3">Aktivite Türü</h3>
+                    <div class="flex flex-wrap gap-2 md:justify-end" id="category-filters">
+                        <button data-filter="all" class="filter-btn-category btn-active px-5 py-2 rounded-full border border-slate-200 text-slate-600 font-medium hover:bg-slate-50 transition-colors text-sm">Tümü</button>
+                        <button data-filter="yuruyus" class="filter-btn-category px-5 py-2 rounded-full border border-slate-200 text-slate-600 font-medium hover:bg-slate-50 transition-colors text-sm"><i class="fa-solid fa-person-hiking mr-2"></i>Sadece Yürüyüş</button>
+                        <button data-filter="piknik" class="filter-btn-category px-5 py-2 rounded-full border border-slate-200 text-slate-600 font-medium hover:bg-slate-50 transition-colors text-sm"><i class="fa-solid fa-basket-shopping mr-2"></i>Sadece Piknik</button>
+                        <button data-filter="ikisi" class="filter-btn-category px-5 py-2 rounded-full border border-slate-200 text-slate-600 font-medium hover:bg-slate-50 transition-colors text-sm"><i class="fa-solid fa-tree mr-2"></i>İkisi Bir Arada</button>
+                        <button data-filter="cocuk" class="filter-btn-category px-5 py-2 rounded-full border border-slate-200 text-purple-600 font-medium hover:bg-purple-50 transition-colors text-sm"><i class="fa-solid fa-ferris-wheel mr-2"></i>Çocuk & Eğlence</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Result Stats -->
+        <div class="mb-6 flex justify-between items-end">
+            <h2 class="text-2xl font-bold text-slate-800" id="results-title">Keşfedilecek Rotalar</h2>
+            <span class="text-sm font-medium text-emerald-600 bg-emerald-50 px-3 py-1 rounded-full" id="results-count">Yükleniyor...</span>
+        </div>
+
+        <!-- Places Grid -->
+        <div id="places-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            <!-- Cards will be injected here by JavaScript -->
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 py-8 text-center mt-auto border-t border-slate-800">
+        <p class="text-sm">Otomatik olarak güncellenen kişisel doğa rehberiniz. Hafta içi veya hafta sonu, doğa sizi çağırıyor!</p>
+        <p class="text-xs mt-2 text-slate-500"><i class="fa-solid fa-location-dot mr-1"></i> Konya, Türkiye</p>
+    </footer>
+
+    <script>
+        // Database of places
+        const placesData = [
+            // --- KONYA MERKEZ - YÜRÜYÜŞ ---
+            {
+                id: 1,
+                name: "Takkeli Dağ (Gevele Kalesi)",
+                region: "merkez",
+                category: "yuruyus",
+                desc: "Konya'nın ikonik volkanik dağı. Zirvedeki kaleye doğru zorlu ama manzarası mükemmel bir trekking rotası.",
+                mapQuery: "Takkeli Dağı Konya",
+                distance: "18 km",
+                duration: "25 dk"
+            },
+            {
+                id: 2,
+                name: "Gödene (Dere) Yürüyüş Yolu",
+                region: "merkez",
+                category: "yuruyus",
+                desc: "Meram'da şehir karmaşasından uzak, yeşillikler içindeki dere hattı boyunca uzanan sessiz patikalar.",
+                mapQuery: "Gödene Meram Konya",
+                distance: "10 km",
+                duration: "15 dk"
+            },
+            {
+                id: 3,
+                name: "Sille Antik Kenti Sokakları",
+                region: "merkez",
+                category: "yuruyus",
+                desc: "5000 yıllık taş evler, tarihi sokaklar ve tepelere uzanan manzaralı tarihi bir yürüyüş deneyimi.",
+                mapQuery: "Sille Mahallesi Konya",
+                distance: "14 km",
+                duration: "25 dk"
+            },
+            {
+                id: 4,
+                name: "Kelebekler Vadisi Parkı",
+                region: "merkez",
+                category: "yuruyus",
+                desc: "Tropikal kelebek bahçesinin etrafında, geniş peyzaj alanlarında rahat ve düz bir yürüyüş parkuru.",
+                mapQuery: "Konya Tropikal Kelebek Bahçesi",
+                distance: "16 km",
+                duration: "25 dk"
+            },
+            {
+                id: 31,
+                name: "Kilistra (Gökyurt) Antik Kenti",
+                region: "merkez",
+                category: "yuruyus",
+                desc: "Kapadokya'ya benzeyen peri bacaları, kaya oyma kiliseleri ve antik yollarıyla büyüleyici bir tarih-doğa yürüyüşü.",
+                mapQuery: "Kilistra Antik Kenti Meram",
+                distance: "45 km",
+                duration: "50 dk"
+            },
+
+            // --- KONYA MERKEZ - PİKNİK ---
+            {
+                id: 5,
+                name: "Karaaslan Hadimi Parkı",
+                region: "merkez",
+                category: "piknik",
+                desc: "Karatay'da bulunan, meyve ağaçları ve gelişmiş kamelyalarıyla mangal ve aile pikniği için mükemmel.",
+                mapQuery: "Karaaslan Hadimi Parkı Karatay",
+                distance: "12 km",
+                duration: "20 dk"
+            },
+            {
+                id: 6,
+                name: "Karatay Şehir Parkı",
+                region: "merkez",
+                category: "piknik",
+                desc: "Büyük bir gölet kenarında, geniş çim alanlara ve hayvanat bahçesine sahip devasa mesire alanı.",
+                mapQuery: "Karatay Şehir Parkı",
+                distance: "15 km",
+                duration: "25 dk"
+            },
+            {
+                id: 7,
+                name: "Türk Yıldızları Parkı",
+                region: "merkez",
+                category: "piknik",
+                desc: "Havacılık temalı, oldukça düz, geniş ve rahat mangal/piknik üniteleri sunan uçaklı park.",
+                mapQuery: "Türk Yıldızları Parkı Konya",
+                distance: "22 km",
+                duration: "30 dk"
+            },
+            {
+                id: 8,
+                name: "Ecdad Parkı",
+                region: "merkez",
+                category: "piknik",
+                desc: "Selçuklu ve Osmanlı mimarisiyle süslenmiş, dev gölet etrafında şık ve sakin piknik alanları.",
+                mapQuery: "Ecdad Parkı Selçuklu Konya",
+                distance: "18 km",
+                duration: "25 dk"
+            },
+            {
+                id: 9,
+                name: "Kozağaç Piknik Alanı",
+                region: "merkez",
+                category: "piknik",
+                desc: "Meram'da ulu ağaçların gölgesinde, Konyalıların vazgeçilmez, klasik mangal ve dinlenme yeri.",
+                mapQuery: "Kozağaç Piknik Alanı Meram",
+                distance: "6 km",
+                duration: "10 dk"
+            },
+            {
+                id: 32,
+                name: "Karahöyük Mesire Alanı",
+                region: "merkez",
+                category: "piknik",
+                desc: "Şehir merkezine çok yakın, tarihi kazı alanının eteklerinde kurulmuş, mangal ve aile pikniği için yeşil alan.",
+                mapQuery: "Karahöyük Mesire Alanı Meram",
+                distance: "8 km",
+                duration: "15 dk"
+            },
+            {
+                id: 33,
+                name: "Kavaklıdere Mesire Alanı",
+                region: "merkez",
+                category: "piknik",
+                desc: "Meram'ın iç kısımlarında, dere sesi eşliğinde kavak ağaçlarının altında sessiz ve serin bir piknik.",
+                mapQuery: "Kavaklıdere Meram Konya",
+                distance: "10 km",
+                duration: "20 dk"
+            },
+
+            // --- KONYA MERKEZ - İKİSİ BİR ARADA ---
+            {
+                id: 10,
+                name: "Meram Bağları ve Deresi",
+                region: "merkez",
+                category: "ikisi",
+                desc: "Tarihi taş köprüler ve çam ormanları eşliğinde dere boyu yürüyüş yapıp çardaklarda piknik keyfi.",
+                mapQuery: "Aydınçavuş Meram Bağları",
+                distance: "3 km",
+                duration: "5 dk"
+            },
+            {
+                id: 11,
+                name: "Sille Baraj Parkı",
+                region: "merkez",
+                category: "ikisi",
+                desc: "Gölet etrafında tam tur atılan ahşap yürüyüş yolları ve sonrasında göl manzaralı piknik alanları.",
+                mapQuery: "Sille Baraj Parkı",
+                distance: "16 km",
+                duration: "30 dk"
+            },
+            {
+                id: 12,
+                name: "Akyokuş Tabiat Parkı",
+                region: "merkez",
+                category: "ikisi",
+                desc: "Çam ormanı içinde dik parkurlarda doğa yürüyüşü ve sonrasında Konya'yı kuşbakışı izleyerek piknik.",
+                mapQuery: "Akyokuş Tabiat Parkı Konya",
+                distance: "8 km",
+                duration: "15 dk"
+            },
+            {
+                id: 13,
+                name: "Altınapa Barajı Mesire Alanı",
+                region: "merkez",
+                category: "ikisi",
+                desc: "Açık havada baraj gölüne karşı doğa yürüyüşü ve esintili ağaçlık alanlarda sakin piknik imkanı.",
+                mapQuery: "Altınapa Barajı Konya",
+                distance: "20 km",
+                duration: "25 dk"
+            },
+            {
+                id: 14,
+                name: "Kent Ormanı (Meram)",
+                region: "merkez",
+                category: "ikisi",
+                desc: "Şehre çok yakın, çam ağaçları içinde temiz havada uzun doğa yürüyüşleri ve piknik alanları.",
+                mapQuery: "Meram Kent Ormanı",
+                distance: "7 km",
+                duration: "12 dk"
+            },
+            {
+                id: 34,
+                name: "Çayırbağı Vadisi",
+                region: "merkez",
+                category: "ikisi",
+                desc: "Derbent yolu üzerinde yer alan bu vadi, sarp tepeleri ve yeşil tabanıyla hem zorlu bir yürüyüş hem de kamp/piknik alanıdır.",
+                mapQuery: "Çayırbağı Meram",
+                distance: "25 km",
+                duration: "30 dk"
+            },
+            {
+                id: 35,
+                name: "Hatunsaray Vadisi",
+                region: "merkez",
+                category: "ikisi",
+                desc: "Tarihi ve doğal güzelliklerin birleştiği, kayalıklar arasında doğa yürüyüşü ve ardından köy havasında piknik.",
+                mapQuery: "Hatunsaray Meram",
+                distance: "35 km",
+                duration: "40 dk"
+            },
+
+            // --- İLÇELER - YÜRÜYÜŞ ---
+            {
+                id: 15,
+                name: "Derebucak Çamlık Mağaraları",
+                region: "ilce",
+                category: "yuruyus",
+                desc: "Vahşi doğası, devasa mağara girişleri ve kanyonlarıyla gerçek bir keşif ve trekking cenneti.",
+                mapQuery: "Derebucak Çamlık Mağaraları Tabiat Anıtı",
+                distance: "135 km",
+                duration: "2 saat 10 dk"
+            },
+            {
+                id: 16,
+                name: "Meke ve Acıgöl Krater Gölleri",
+                region: "ilce",
+                category: "yuruyus",
+                desc: "Karapınar'da, volkanik oluşumların ve bembeyaz toprağın üzerinde fantastik bir yürüyüş/fotoğraf rotası.",
+                mapQuery: "Meke Krater Gölü Karapınar",
+                distance: "110 km",
+                duration: "1 saat 30 dk"
+            },
+            {
+                id: 17,
+                name: "Kocakoru Ormanı (Seydişehir)",
+                region: "ilce",
+                category: "yuruyus",
+                desc: "Torosların eteklerinde, asırlık karaçamlar arasında zorlu, sessiz ve bol oksijenli orman yürüyüşü.",
+                mapQuery: "Kocakoru Tabiat Parkı Seydişehir",
+                distance: "100 km",
+                duration: "1 saat 20 dk"
+            },
+            {
+                id: 18,
+                name: "Tınaztepe Mağarası Çevresi",
+                region: "ilce",
+                category: "yuruyus",
+                desc: "Seydişehir'de 1.5 km'lik mağara içi yürüyüş deneyimi ve çevresindeki sarp dağ patikaları.",
+                mapQuery: "Tınaztepe Mağarası Seydişehir",
+                distance: "110 km",
+                duration: "1 saat 25 dk"
+            },
+            {
+                id: 36,
+                name: "Karapınar Kumulları (Çöl)",
+                region: "ilce",
+                category: "yuruyus",
+                desc: "Türkiye'nin tek çölleşen bölgesi. Uçsuz bucaksız kum tepelerinde çölde yürüyor hissi veren benzersiz bir macera.",
+                mapQuery: "Karapınar Kumulları",
+                distance: "105 km",
+                duration: "1 saat 20 dk"
+            },
+            {
+                id: 37,
+                name: "Derebucak Dipsiz Göl",
+                region: "ilce",
+                category: "yuruyus",
+                desc: "Dağların arasında gizlenmiş, karstik bir yapı olan gölün çevresinde doğayla baş başa bir yürüyüş.",
+                mapQuery: "Derebucak Dipsiz Göl",
+                distance: "115 km",
+                duration: "1 saat 40 dk"
+            },
+            {
+                id: 38,
+                name: "Tuz Gölü Yürüyüş Yolu",
+                region: "ilce",
+                category: "yuruyus",
+                desc: "Cihanbeyli üzerinden erişilen bölgede, bembeyaz sonsuzlukta çıplak ayakla yapılan eşsiz, meditatif bir yürüyüş.",
+                mapQuery: "Tuz Gölü Cihanbeyli",
+                distance: "130 km",
+                duration: "1 saat 40 dk"
+            },
+            {
+                id: 39,
+                name: "Kızören (Obruk) Gölü",
+                region: "ilce",
+                category: "yuruyus",
+                desc: "Karapınar yolu üzerinde devasa bir obruğun dibindeki turkuaz su. Çevresinde fotoğraf ve kısa doğa yürüyüşü.",
+                mapQuery: "Kızören Obruğu Karatay",
+                distance: "70 km",
+                duration: "1 saat"
+            },
+            {
+                id: 40,
+                name: "Aladağ Zirveleri",
+                region: "ilce",
+                category: "yuruyus",
+                desc: "Derbent'te yer alan kışın kayak merkezi olan dağ, bahar aylarında serin ve yüksek rakımlı muazzam bir trekking alanıdır.",
+                mapQuery: "Aladağ Kayak Merkezi Derbent",
+                distance: "60 km",
+                duration: "1 saat"
+            },
+
+            // --- İLÇELER - PİKNİK ---
+            {
+                id: 19,
+                name: "İvriz Mesire Alanı",
+                region: "ilce",
+                category: "piknik",
+                desc: "Halkapınar'da, dağdan gürül gürül fışkıran buz gibi suların kenarında, tarihi anıt eşliğinde serin piknik.",
+                mapQuery: "İvriz Kaya Anıtı ve Mesire Alanı",
+                distance: "165 km",
+                duration: "2 saat 10 dk"
+            },
+            {
+                id: 20,
+                name: "Kadınhanı Kestel Ormanları",
+                region: "ilce",
+                category: "piknik",
+                desc: "Meşe ve çam ağaçlarıyla kaplı, geniş aile grupları için donanımlı ve çok ferah mesire alanı.",
+                mapQuery: "Kestel Mesire Alanı Kadınhanı",
+                distance: "75 km",
+                duration: "1 saat 10 dk"
+            },
+            {
+                id: 21,
+                name: "Atatürk Kültür Parkı (Ereğli)",
+                region: "ilce",
+                category: "piknik",
+                desc: "Kuğuların yüzdüğü gölet etrafında, ulu ağaçların ve yemyeşil çimlerin olduğu harika bir dinlenme tesisi.",
+                mapQuery: "Atatürk Kültür Parkı Ereğli Konya",
+                distance: "155 km",
+                duration: "2 saat"
+            },
+            {
+                id: 22,
+                name: "Gölcük Yaylası (Yalıhüyük)",
+                region: "ilce",
+                category: "piknik",
+                desc: "Yaz sıcağından kaçmak için birebir. Yayla havasında, çimler üzerinde tamamen doğal bir piknik.",
+                mapQuery: "Gölcük Yaylası Yalıhüyük",
+                distance: "110 km",
+                duration: "1 saat 30 dk"
+            },
+            {
+                id: 23,
+                name: "Sarayönü Kurşunlu Göleti",
+                region: "ilce",
+                category: "piknik",
+                desc: "Sakin ve huzurlu bir gölet manzarasına karşı, kalabalıktan uzak bir kahvaltı veya öğle pikniği.",
+                mapQuery: "Kurşunlu Göleti Sarayönü",
+                distance: "65 km",
+                duration: "1 saat"
+            },
+            {
+                id: 30,
+                name: "Yaka Manastır Tabiat Parkı",
+                region: "ilce",
+                category: "piknik",
+                desc: "Beyşehir Gölü manzaralı yüksek rakımlı çam ormanı. Ahşap masalarda doğanın kalbinde oksijen dolu bir piknik.",
+                mapQuery: "Yaka Manastır Tabiat Parkı Beyşehir",
+                distance: "95 km",
+                duration: "1 saat 15 dk"
+            },
+            {
+                id: 41,
+                name: "Altınekin Mesire Alanı",
+                region: "ilce",
+                category: "piknik",
+                desc: "Bozkırın ortasında, ağaçlandırma çalışmalarıyla oluşturulmuş geniş, temiz ve düzenli bir mola/piknik noktası.",
+                mapQuery: "Altınekin Mesire Alanı",
+                distance: "65 km",
+                duration: "50 dk"
+            },
+            {
+                id: 42,
+                name: "Akören Çat Ormanları",
+                region: "ilce",
+                category: "piknik",
+                desc: "Çam kokuları eşliğinde, şehirden uzakta sessiz bir orman pikniği için oldukça serin bir bölge.",
+                mapQuery: "Akören Çat",
+                distance: "60 km",
+                duration: "55 dk"
+            },
+            {
+                id: 43,
+                name: "Aygır Pınarı",
+                region: "ilce",
+                category: "piknik",
+                desc: "Bozkır ilçesinde, dağın içinden çok güçlü şekilde kaynayan buz gibi suyun etrafında, söğüt gölgesinde piknik.",
+                mapQuery: "Aygır Pınarı Bozkır",
+                distance: "120 km",
+                duration: "1 saat 30 dk"
+            },
+            {
+                id: 44,
+                name: "Güneysınır Gürağaç Yaylası",
+                region: "ilce",
+                category: "piknik",
+                desc: "Aşırı sıcaklardan kaçıp yayla havasında, yerel halkla iç içe çimlerin üzerinde doğa pikniği.",
+                mapQuery: "Gürağaç Güneysınır",
+                distance: "85 km",
+                duration: "1 saat 10 dk"
+            },
+            {
+                id: 45,
+                name: "Tuzlukçu Piknik Alanı",
+                region: "ilce",
+                category: "piknik",
+                desc: "Konya'nın uç noktalarından Tuzlukçu'nun yeşillik ve ağaçlık rekreasyon alanı.",
+                mapQuery: "Tuzlukçu Konya",
+                distance: "130 km",
+                duration: "1 saat 45 dk"
+            },
+            {
+                id: 46,
+                name: "Körpe Seyit Mesire Alanı",
+                region: "ilce",
+                category: "piknik",
+                desc: "Ilgın'da geniş çamlıklar içerisinde, hem tarihi bir ziyaret hem de düzenli masalarda piknik imkanı.",
+                mapQuery: "Körpe Seyit Mesire Alanı Ilgın",
+                distance: "90 km",
+                duration: "1 saat 10 dk"
+            },
+            {
+                id: 47,
+                name: "Apa Barajı",
+                region: "ilce",
+                category: "piknik",
+                desc: "Çumra ilçesi yakınlarında, su kenarında serin ve sakin bir piknik ile olta balıkçılığı yapmak için ideal.",
+                mapQuery: "Apa Barajı Çumra",
+                distance: "50 km",
+                duration: "45 dk"
+            },
+
+            // --- İLÇELER - İKİSİ BİR ARADA ---
+            {
+                id: 24,
+                name: "Kuğulu Tabiat Parkı (Seydişehir)",
+                region: "ilce",
+                category: "ikisi",
+                desc: "Küpe Dağı eteklerinde harika orman yürüyüşleri yapıp, ardından kuğuların yüzdüğü gölet kenarında piknik.",
+                mapQuery: "Kuğulu Tabiat Parkı Seydişehir",
+                distance: "90 km",
+                duration: "1 saat 10 dk"
+            },
+            {
+                id: 25,
+                name: "Beyşehir Gölü ve Yeşildağ",
+                region: "ilce",
+                category: "ikisi",
+                desc: "Türkiye'nin en büyük tatlı su gölü etrafında çamlar altında doğa yürüyüşü ve enfes gün batımı eşliğinde piknik.",
+                mapQuery: "Yeşildağ Kamp Alanı Beyşehir",
+                distance: "105 km",
+                duration: "1 saat 25 dk"
+            },
+            {
+                id: 26,
+                name: "Hadim Yerköprü Şelalesi",
+                region: "ilce",
+                category: "ikisi",
+                desc: "Göksu kanyonunda asma köprülerden geçerek yürüyüş yapın ve şelalenin serinliğinde çardaklarda dinlenin.",
+                mapQuery: "Yerköprü Şelalesi Hadim",
+                distance: "115 km",
+                duration: "1 saat 50 dk"
+            },
+            {
+                id: 27,
+                name: "Taşkent Çetmi Şelalesi",
+                region: "ilce",
+                category: "ikisi",
+                desc: "Torosların zirvesinde, gizli kalmış bir doğa harikası. Dağ yürüyüşü ve su sesi eşliğinde piknik keyfi.",
+                mapQuery: "Çetmi Şelalesi Taşkent",
+                distance: "135 km",
+                duration: "2 saat 10 dk"
+            },
+            {
+                id: 28,
+                name: "Ilgın Çavuşcu Gölü",
+                region: "ilce",
+                category: "ikisi",
+                desc: "Göçmen kuşların uğrak yeri. Kuş gözlemi eşliğinde göl kenarı yürüyüşü ve sessiz bir doğa pikniği.",
+                mapQuery: "Çavuşcugöl Ilgın",
+                distance: "100 km",
+                duration: "1 saat 20 dk"
+            },
+            {
+                id: 29,
+                name: "Akşehir Gölü ve Ormanları",
+                region: "ilce",
+                category: "ikisi",
+                desc: "Nasreddin Hoca'nın memleketinde, dağ yamaçlarında uzun yürüyüşler ve yeşillikler içinde oksijen dolu mola.",
+                mapQuery: "Akşehir Kent Ormanı",
+                distance: "140 km",
+                duration: "1 saat 50 dk"
+            },
+            {
+                id: 48,
+                name: "Leylekler Vadisi",
+                region: "ilce",
+                category: "ikisi",
+                desc: "Beyşehir Yeşildağ bölgesinde, dev ağaçlarda yuvalanan binlerce leyleği izleyerek yürüyüş yapıp kamp/piknik kurulabilir.",
+                mapQuery: "Leylekler Vadisi Beyşehir",
+                distance: "100 km",
+                duration: "1 saat 20 dk"
+            },
+            {
+                id: 49,
+                name: "Doğanhisar Ormanları",
+                region: "ilce",
+                category: "ikisi",
+                desc: "Yeşilin her tonu, vişne ağaçları ve ulu çamlar eşliğinde geniş dağ yürüyüşleri yapıp serin piknik alanlarında dinlenme.",
+                mapQuery: "Doğanhisar Konya",
+                distance: "110 km",
+                duration: "1 saat 30 dk"
+            },
+            {
+                id: 50,
+                name: "Hüyük Çavuş Köyü Çevresi",
+                region: "ilce",
+                category: "ikisi",
+                desc: "Sanatçılara ev sahipliği yapan Sonsuz Şükran Köyü'ne yakın, kerpiç evler ve doğa içinde kültür ve doğa yürüyüşü.",
+                mapQuery: "Sonsuz Şükran Köyü Hüyük",
+                distance: "95 km",
+                duration: "1 saat 15 dk"
+            },
+            {
+                id: 51,
+                name: "Balcılar Kasabası ve Yaylaları",
+                region: "ilce",
+                category: "ikisi",
+                desc: "Taşkent'in zirvelerinde, bulutların üzerinde orman ve yayla yürüyüşü yapıp, bozulmamış doğada organik bir piknik.",
+                mapQuery: "Balcılar Taşkent",
+                distance: "140 km",
+                duration: "2 saat 15 dk"
+            },
+            {
+                id: 52,
+                name: "Suğla Gölü",
+                region: "ilce",
+                category: "ikisi",
+                desc: "Seydişehir Ovası'nda, tarım ve doğanın iç içe geçtiği göl etrafında kuş sesleriyle yürüyüş ve kıyısında dinlenme.",
+                mapQuery: "Suğla Gölü Seydişehir",
+                distance: "80 km",
+                duration: "1 saat"
+            },
+            {
+                id: 53,
+                name: "Gölyazı (Tuz Gölü Havzası)",
+                region: "ilce",
+                category: "ikisi",
+                desc: "Cihanbeyli'de flamingoların ve göçmen kuşların uğrak noktası. Gökyüzüyle birleşen ufukta yürüyüş ve doğa gözlemi molası.",
+                mapQuery: "Gölyazı Cihanbeyli",
+                distance: "120 km",
+                duration: "1 saat 30 dk"
+            },
+            {
+                id: 54,
+                name: "Çıralı Gölü",
+                region: "ilce",
+                category: "ikisi",
+                desc: "Karapınar'da az bilinen, kayalıklarla çevrili bir diğer etkileyici karstik göl. Yüksek yamaçlarda yürüyüş ve manzara pikniği.",
+                mapQuery: "Çıralı Obruğu Karapınar",
+                distance: "110 km",
+                duration: "1 saat 25 dk"
+            },
+            {
+                id: 55,
+                name: "Sakarbaşı Mesire Alanı",
+                region: "ilce",
+                category: "ikisi",
+                desc: "Çumra ilçesinde su kanalının başı. Ağaçlık yürüyüş yolları, yeşillik piknik alanları ve çocuk oyun parklarıyla komple bir dinlenme tesisi.",
+                mapQuery: "Sakarbaşı Çumra",
+                distance: "60 km",
+                duration: "55 dk"
+            },
+
+            // --- ÇOCUKLAR İÇİN EĞLENCE & LUNAPARK ---
+            {
+                id: 56,
+                name: "80 Binde Devri Alem Parkı",
+                region: "merkez",
+                category: "cocuk",
+                desc: "Hareketli dev dinozorlar (T-Rex parkı), masal kahramanları ve minyatür eserlerle dolu, çocukların hayal dünyasını süsleyen muazzam bir tematik eğlence parkı.",
+                mapQuery: "80 Binde Devri Alem Parkı",
+                distance: "12 km",
+                duration: "20 dk"
+            },
+            {
+                id: 57,
+                name: "Karatay Şehir Parkı (Lunapark & Hayvanat Bahçesi)",
+                region: "merkez",
+                category: "cocuk",
+                desc: "Konya'nın en büyük lunaparkına (çarpışan arabalar, dev dönme dolap, adrenalin aletleri) ve geniş bir hayvanat bahçesine ev sahipliği yapan mükemmel aile mekanı.",
+                mapQuery: "Karatay Şehir Parkı Lunapark",
+                distance: "15 km",
+                duration: "25 dk"
+            },
+            {
+                id: 58,
+                name: "Karatay Olimpiyat Parkı",
+                region: "merkez",
+                category: "cocuk",
+                desc: "İçerisinde dev tırmanma ağları, korsan gemisi şeklinde devasa oyun grupları, go-kart pisti ve at binme tesisleri bulunan çocukların enerjisini atacağı harika bir alan.",
+                mapQuery: "Karatay Olimpiyat Parkı",
+                distance: "18 km",
+                duration: "25 dk"
+            },
+            {
+                id: 59,
+                name: "Şefikcan Parkı ve Dev Oyun Alanları",
+                region: "merkez",
+                category: "cocuk",
+                desc: "Selçuklu ilçesinde, uzun kaydıraklar, devasa tırmanma piramitleri ve özel zeminli macera alanlarıyla çocukların saatlerce bıkmadan oynayabileceği modern bölge parkı.",
+                mapQuery: "Şefikcan Parkı Selçuklu",
+                distance: "8 km",
+                duration: "15 dk"
+            },
+            {
+                id: 60,
+                name: "Karatay Trafik Eğitim Parkı ve Keşif Kampüsü",
+                region: "merkez",
+                category: "cocuk",
+                desc: "Çocukların akülü minyatür araçlarla gerçek bir küçük şehirde trafik kurallarını öğrendiği, yanındaki dev oyun gruplarında eğlendiği eğitici ve interaktif bir park.",
+                mapQuery: "Karatay Trafik Eğitim Parkı",
+                distance: "14 km",
+                duration: "20 dk"
+            },
+            {
+                id: 61,
+                name: "Ereğli Atatürk Kültür Parkı (Lunapark)",
+                region: "ilce",
+                category: "cocuk",
+                desc: "Sadece doğasıyla değil, gölet etrafında barındırdığı çarpışan arabalar, gondol ve çeşitli renkli lunapark oyuncaklarıyla çocuklu ailelerin ilçe rotasındaki 1 numaralı tercihi.",
+                mapQuery: "Ereğli Atatürk Kültür Parkı",
+                distance: "155 km",
+                duration: "2 saat"
+            },
+            // --- YENİ EKLENEN MERKEZ ÇOCUK EĞLENCE YERLERİ ---
+            {
+                id: 62,
+                name: "Konya Bilim Merkezi",
+                region: "merkez",
+                category: "cocuk",
+                desc: "Türkiye'nin en büyük TÜBİTAK destekli bilim merkezi. Dev planetaryumu (uzay çadırı), robotlar, rüzgar tünelleri ve çocukların deneyerek öğrendiği interaktif oyun alanlarıyla ufuk açıcı bir eğlence tesisi.",
+                mapQuery: "Konya Bilim Merkezi",
+                distance: "22 km",
+                duration: "30 dk"
+            },
+            {
+                id: 63,
+                name: "Tropikal Kelebek Bahçesi ve Macera Alanı",
+                region: "merkez",
+                category: "cocuk",
+                desc: "Etrafınızda uçuşan binlerce tropikal kelebeği izlemek çocuklar için büyüleyici bir deneyim. Bahçenin hemen yanındaki dış alanda ise dev böcek figürleri ve tırmanma kuleleri barındıran harika bir macera parkı var.",
+                mapQuery: "Konya Tropikal Kelebek Bahçesi",
+                distance: "16 km",
+                duration: "25 dk"
+            },
+            {
+                id: 64,
+                name: "Kyoto Japon Parkı",
+                region: "merkez",
+                category: "cocuk",
+                desc: "Geleneksel Japon mimarisiyle tasarlanmış bu parkta, ahşap köprülerin altından geçen devasa Koi (Japon) balıklarına yem atmak çocuklar için vazgeçilmez ve çok keyifli bir aktivite.",
+                mapQuery: "Kyoto Japon Parkı Selçuklu",
+                distance: "18 km",
+                duration: "25 dk"
+            },
+            {
+                id: 65,
+                name: "Selçuklu Kanyon Park",
+                region: "merkez",
+                category: "cocuk",
+                desc: "Arazinin kot farkı kullanılarak yapılmış; metrelerce uzunluktaki kapalı tüp kaydırakları, örümcek ağı şeklindeki dev tırmanma parkurları ve modern oyun aletleriyle çocukların yorulmak bilmediği yeni nesil bir park.",
+                mapQuery: "Kanyon Park Selçuklu",
+                distance: "15 km",
+                duration: "22 dk"
+            },
+            {
+                id: 66,
+                name: "Meram Millet Bahçesi Çocuk Köyü",
+                region: "merkez",
+                category: "cocuk",
+                desc: "Merkezde yer alan bu devasa yeşil alanda, zeminleri tamamen özel kauçuk kaplı, dev ahşap korsan gemileri ve kale şeklinde tasarlanmış büyük çaplı modern çocuk oyun grupları bulunuyor.",
+                mapQuery: "Meram Millet Bahçesi",
+                distance: "5 km",
+                duration: "10 dk"
+            },
+            {
+                id: 67,
+                name: "Sille Barajı Macera Parkuru",
+                region: "merkez",
+                category: "cocuk",
+                desc: "Sille Barajı mesire alanı girişinde yer alan; çocuklara özel güvenli halatlı yürüyüş parkurları, mini tırmanma duvarları ve zipline hatlarıyla özellikle hareketli çocukların enerjisini atacağı macera alanı.",
+                mapQuery: "Sille Baraj Parkı",
+                distance: "16 km",
+                duration: "30 dk"
+            }
+        ];
+
+        // Current state
+        let currentRegion = 'all';
+        let currentCategory = 'all';
+
+        // DOM Elements
+        const gridContainer = document.getElementById('places-grid');
+        const resultsCount = document.getElementById('results-count');
+        const regionBtns = document.querySelectorAll('.filter-btn-region');
+        const categoryBtns = document.querySelectorAll('.filter-btn-category');
+
+        // Helper: Get icon based on category
+        function getCategoryIcon(cat) {
+            if(cat === 'yuruyus') return '<i class="fa-solid fa-person-hiking text-orange-500 bg-orange-100 p-2 rounded-lg"></i>';
+            if(cat === 'piknik') return '<i class="fa-solid fa-basket-shopping text-blue-500 bg-blue-100 p-2 rounded-lg"></i>';
+            if(cat === 'ikisi') return '<i class="fa-solid fa-tree text-emerald-500 bg-emerald-100 p-2 rounded-lg"></i>';
+            if(cat === 'cocuk') return '<i class="fa-solid fa-ferris-wheel text-purple-500 bg-purple-100 p-2 rounded-lg"></i>';
+            return '';
+        }
+
+        // Helper: Get badge string
+        function getCategoryBadge(cat) {
+            if(cat === 'yuruyus') return '<span class="text-xs font-semibold bg-orange-100 text-orange-700 px-2 py-1 rounded">Sadece Yürüyüş</span>';
+            if(cat === 'piknik') return '<span class="text-xs font-semibold bg-blue-100 text-blue-700 px-2 py-1 rounded">Sadece Piknik</span>';
+            if(cat === 'ikisi') return '<span class="text-xs font-semibold bg-emerald-100 text-emerald-700 px-2 py-1 rounded">Yürüyüş & Piknik</span>';
+            if(cat === 'cocuk') return '<span class="text-xs font-semibold bg-purple-100 text-purple-700 px-2 py-1 rounded"><i class="fa-solid fa-child-reaching mr-1"></i>Çocuk & Eğlence</span>';
+            return '';
+        }
+
+        // Generate Maps Link
+        function getGoogleMapsLink(query) {
+            // Using a universal maps search intent link
+            return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+        }
+
+        // Render Cards
+        function renderCards() {
+            gridContainer.innerHTML = ''; // Clear current
+
+            // Filter data
+            const filteredData = placesData.filter(place => {
+                const matchRegion = currentRegion === 'all' || place.region === currentRegion;
+                const matchCategory = currentCategory === 'all' || place.category === currentCategory;
+                return matchRegion && matchCategory;
+            });
+
+            // Update stats
+            resultsCount.textContent = `${filteredData.length} Rota Bulundu`;
+
+            if(filteredData.length === 0) {
+                gridContainer.innerHTML = `
+                    <div class="col-span-full flex flex-col items-center justify-center py-12 text-slate-400">
+                        <i class="fa-solid fa-leaf text-4xl mb-4 opacity-50"></i>
+                        <p class="text-lg">Bu filtrelere uygun rota bulunamadı.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            // Create cards
+            filteredData.forEach(place => {
+                const card = document.createElement('div');
+                card.className = 'bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden flex flex-col h-full card-hover';
+                
+                const regionText = place.region === 'merkez' ? 'Konya Merkez' : 'İlçe/Uzak Rota';
+
+                card.innerHTML = `
+                    <div class="p-6 flex-grow flex flex-col">
+                        <div class="flex justify-between items-start mb-4">
+                            ${getCategoryIcon(place.category)}
+                            <div class="flex flex-col items-end gap-1">
+                                <span class="text-xs font-medium text-slate-500 uppercase tracking-wider"><i class="fa-solid fa-map-pin mr-1"></i>${regionText}</span>
+                                ${getCategoryBadge(place.category)}
+                            </div>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-2 leading-tight">${place.name}</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-4 flex-grow">${place.desc}</p>
+                        
+                        <div class="flex items-center justify-center gap-4 mb-5 text-xs font-medium text-slate-600 bg-slate-50 py-2.5 px-3 rounded-xl border border-slate-100 shadow-sm">
+                            <div class="flex items-center gap-1.5" title="Meram Merkez'e Uzaklık">
+                                <i class="fa-solid fa-route text-emerald-500"></i>
+                                <span>Meram'a ${place.distance}</span>
+                            </div>
+                            <div class="w-px h-4 bg-slate-200"></div>
+                            <div class="flex items-center gap-1.5" title="Araç ile Tahmini Süre">
+                                <i class="fa-solid fa-car-side text-blue-500"></i>
+                                <span>${place.duration}</span>
+                            </div>
+                        </div>
+                        
+                        <a href="${getGoogleMapsLink(place.mapQuery)}" target="_blank" rel="noopener noreferrer" 
+                           class="w-full inline-flex justify-center items-center gap-2 bg-slate-900 hover:bg-emerald-600 text-white font-medium py-3 px-4 rounded-xl transition-colors duration-300 mt-auto">
+                            <i class="fa-solid fa-location-arrow"></i> Haritada Gör
+                        </a>
+                    </div>
+                `;
+                gridContainer.appendChild(card);
+            });
+        }
+
+        // Event Listeners for Regions
+        regionBtns.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                // Update active state
+                regionBtns.forEach(b => b.classList.remove('btn-active'));
+                e.target.classList.add('btn-active');
+                
+                // Update filter
+                currentRegion = e.target.getAttribute('data-filter');
+                renderCards();
+            });
+        });
+
+        // Event Listeners for Categories
+        categoryBtns.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                // Determine target correctly (handles icon clicks inside button)
+                const targetBtn = e.target.closest('button');
+                
+                // Update active state
+                categoryBtns.forEach(b => b.classList.remove('btn-active'));
+                targetBtn.classList.add('btn-active');
+                
+                // Update filter
+                currentCategory = targetBtn.getAttribute('data-filter');
+                renderCards();
+            });
+        });
+
+        // Initial Render
+        renderCards();
+
+    </script>
+</body>
+</html>
